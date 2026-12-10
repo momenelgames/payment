@@ -47,7 +47,6 @@
   const status = byId("copy-status");
   let opener = null;
 
-  byId("demo-badge").hidden = live;
   if (link) {
     instaTrigger.href = link;
     instaTrigger.target = "_blank";
@@ -60,11 +59,7 @@
     const value = isInsta ? instaRecipient : wallet;
     const fieldName = isInsta ? (hasAddress ? "عنوان الدفع" : "رقم التحويل") : "رقم المحفظة";
     let message;
-    if (!live) {
-      message = isInsta
-        ? "هذه نسخة تجريبية. سيظهر هنا رابط انستا باي وعنوان المكتبة عند تفعيل الدفع."
-        : "هذه نسخة تجريبية. سيظهر هنا رقم محفظة المكتبة عند تفعيل الدفع.";
-    } else if (isInsta && link) {
+    if (isInsta && link) {
       message = value
         ? "لو رابط انستا باي ما فتحش، انسخ بيانات المكتبة واستخدمها داخل التطبيق."
         : "أكمل التحويل داخل انستا باي. يمكنك فتح الرابط مرة أخرى من هنا.";
@@ -73,7 +68,7 @@
         ? "انسخ بيانات المكتبة وأدخلها في تطبيق انستا باي لإكمال التحويل."
         : "انسخ رقم محفظة المكتبة لاستخدامه في فودافون كاش.";
     } else {
-      message = "لم تُضف المكتبة بيانات هذه الخدمة بعد.";
+      message = "الدفع بهذه الطريقة غير متاح حاليًا.";
     }
 
     byId("detail-title").textContent = trigger.querySelector(".method-name").textContent;

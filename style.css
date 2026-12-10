@@ -7,8 +7,8 @@
 }
 
 :root {
-  color-scheme: light;
-  --paper: #f7f6f1;
+  color-scheme: dark;
+  --page-base: #0c0906;
   --cream: #f6efe3;
   --gold: #d6ad6c;
   --amber: #f3b64c;
@@ -25,12 +25,9 @@ body {
   margin: 0;
   font-family: var(--font);
   color: var(--cream);
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(circle, rgb(133 108 68 / 9%) .7px, transparent 1.1px),
-    radial-gradient(ellipse 66% 62% at 50% 0%, #f7ecd8 0%, transparent 85%),
-    linear-gradient(180deg, #f8f0e3, var(--paper) 76%);
-  background-size: 22px 22px, 100% 100%, 100% 100%;
+  background:
+    radial-gradient(ellipse 60% 43% at 50% 8%, rgb(82 56 19 / 67%), transparent 94%),
+    linear-gradient(158deg, #261c0d, #19120a 36%, #110d09 62%, var(--page-base)) var(--page-base);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -40,61 +37,23 @@ button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 
 .page {
-  position: relative;
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 3.75rem clamp(.875rem, 4.6vw, 2rem) 5.625rem;
-  padding-top: max(3.75rem, calc(3.35rem + env(safe-area-inset-top)));
+  padding: 1rem clamp(.875rem, 4.6vw, 2rem);
+  padding-top: max(1rem, env(safe-area-inset-top));
   padding-right: max(clamp(.875rem, 4.6vw, 2rem), env(safe-area-inset-right));
-  padding-bottom: max(5.625rem, calc(1.5rem + env(safe-area-inset-bottom)));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
   padding-left: max(clamp(.875rem, 4.6vw, 2rem), env(safe-area-inset-left));
-}
-
-.demo-badge {
-  position: absolute;
-  top: .75rem;
-  right: .75rem;
-  top: max(.75rem, env(safe-area-inset-top));
-  right: max(.75rem, env(safe-area-inset-right));
-  padding: .36em .68em;
-  border: 1px solid #e7bd71;
-  border-radius: 99px;
-  background: #f5e8d0;
-  color: #775116;
-  font-size: .75rem;
-  font-weight: 700;
-  line-height: 1.65;
 }
 
 .card-frame { width: 100%; max-width: 26rem; min-width: 0; }
 
 .receipt {
-  position: relative;
-  overflow: hidden;
   padding: 7.15% 5.65% 5.75%;
-  border: 1px solid #5a4424;
-  border-radius: 1.9em;
-  color: var(--cream);
-  background:
-    radial-gradient(ellipse 60% 43% at 50% 8%, rgb(82 56 19 / 67%), transparent 94%),
-    linear-gradient(158deg, #261c0d, #19120a 36%, #110d09 62%, #0c0906);
-  box-shadow: 0 1.55em 3.9em -.15em rgb(37 28 17 / 34%), 0 .22em .85em rgb(37 28 17 / 9%),
-    inset 0 1px rgb(240 193 100 / 9%);
   font-size: clamp(.875rem, 4.105vw, 1.18rem);
   text-align: center;
-}
-
-.receipt::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: .32em;
-  background: radial-gradient(ellipse 47% 100% at 50% 100%, #f8f5ed 94%, transparent 100%) center bottom / .75em 100% repeat-x;
-  pointer-events: none;
 }
 
 .brand-logo { display: block; width: 49.5%; height: auto; margin-inline: auto; }
