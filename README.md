@@ -41,7 +41,15 @@ python -m http.server 8000 --bind 127.0.0.1
 
 تُنشر التجربة تلقائيًا بعد كل رفع إلى فرع `main` عبر [GitHub Actions](./.github/workflows/pages.yml). تحزم مهمة النشر ملفات العرض وتضع إعدادات دفع فارغة داخل نسخة Pages. عند اختيار طريقة دفع غير مفعّلة، تظهر رسالة توضّح أنها غير متاحة حاليًا. يمكن متابعة نتيجة كل نشر من تبويب **Actions** في المستودع.
 
-تُربط الاستضافة التجارية بهذا المستودع بعد موافقة صاحب المكتبة واعتماد الرابط الدائم. يكفي نشر الملفات الثابتة نفسها مع `config.js` المعتمد. يُنشأ رمز الطباعة النهائي للرابط التجاري بعد اختباره. تحديث التصميم أو بيانات الدفع على الرابط نفسه لا يتطلب تغيير الرمز. [حدود استخدام GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+تستخدم نسخة الدفع Cloudflare Pages. عند ربط المستودع اختر فرع الإنتاج `main`، وأمر البناء `node scripts/build-cloudflare.mjs`، ومجلد الناتج `dist`. يقرأ البناء بيانات الاستقبال من متغيّر الإنتاج `PAYMENT_CONFIG_JSON` ويكتبها في `config.js` المخصّص للزوار. تنشر تكاملات Git تحديثات التصميم بعد رفعها إلى `main`. [إعدادات بناء Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [ربط GitHub](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/)
+
+لتغيير رقم فودافون أو أحد الروابط، عدّل `local/config.js` على جهازك، واضبط `liveOrigin` على أصل الموقع العام كما يظهر في المتصفح. من PowerShell في مجلد المشروع، انسخ الإعدادات إلى الحافظة بالأمر التالي.
+
+```powershell
+node --input-type=module -e "globalThis.window={}; await import('./local/config.js'); process.stdout.write(JSON.stringify(window.PAYMENT_CONFIG));" | Set-Clipboard
+```
+
+في إعدادات مشروع Pages افتح **Settings → Variables and Secrets → Production**، وحدّث قيمة `PAYMENT_CONFIG_JSON` بمحتوى الحافظة، ثم أعد نشر فرع `main` من **Deployments**. تظل روابط الاستقبال في نسخة الموقع التي يفتحها العملاء وخارج سجل GitHub. رمز الطباعة للعنوان الدائم يظل صالحًا مع التحديثات.
 
 تكتمل التحويلات داخل خدمة الدفع الرسمية. تعرض الصفحة بيانات الاستقبال المخصصة للنشر فقط. لا تطلب رقمًا سريًا أو رمز تحقق، ولا تخزن بيانات العملاء أو تسجل نتيجة تحويل. رسالة النسخ تخص الحافظة وحدها.
 
