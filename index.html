@@ -11,9 +11,9 @@
   <title>مكتبة د. مؤمن – Doctor Moamen Library</title>
   <link rel="icon" type="image/webp" href="./assets/library-logo.webp">
   <link rel="preload" href="./assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
   <script src="./config.js" defer></script>
-  <script src="./script.js?v=4" defer></script>
+  <script src="./script.js?v=5" defer></script>
 </head>
 <body>
   <main class="page" id="page">
@@ -57,9 +57,14 @@
               <svg class="chevron" aria-hidden="true" viewBox="0 0 12 22"><path d="m9 3-7 8 7 8"/></svg>
             </a>
           </div>
+          <div class="cash-manual" id="cash-manual" hidden>
+            <a id="cash-without-app" href="#cash-instructions" hidden>الدفع من غير التطبيق</a>
+            <span>رقم المحفظة <bdi id="cash-wallet" dir="ltr"></bdi></span>
+            <p id="cash-instructions" tabindex="-1" hidden>من خط فودافون، اطلب <bdi dir="ltr">*9*7#</bdi>، واختار تحويل الأموال، ثم أدخل رقم المحفظة والمبلغ.</p>
+          </div>
         </section>
 
-        <p class="receipt-note">الدفع بيتم جوه تطبيق المحفظة، والصفحة دي بس بتوصّلك له.</p>
+        <p class="receipt-note">الدفع بيتم من محفظتك، والصفحة دي بس بتوصّلك للخدمة.</p>
         <noscript><p class="receipt-note">فعّل جافاسكربت لعرض تفاصيل طرق الدفع.</p></noscript>
       </article>
     </div>
@@ -74,10 +79,6 @@
         </button>
       </header>
       <p id="detail-message"><span id="detail-label"></span> <bdi id="manual-recipient" dir="ltr"></bdi></p>
-      <div id="vodafone-instructions" hidden>
-        <p>من خط فودافون، اطلب <bdi dir="ltr">*9*7#</bdi> واختر تحويل الأموال، أو افتح «أنا فودافون» وأدخل رقم المحفظة.</p>
-        <a class="dialog-action" id="open-dialer" hidden>فتح كود التحويل في الهاتف</a>
-      </div>
     </section>
   </div>
 </body>

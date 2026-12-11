@@ -105,7 +105,7 @@ button { cursor: pointer; }
   touch-action: manipulation;
   transition: transform 130ms ease, border-color 130ms ease;
 }
-.method:active, .dialog-action:active { transform: translateY(1px) scale(.99); }
+.method:active { transform: translateY(1px) scale(.99); }
 .method-icon {
   display: grid;
   place-items: center;
@@ -122,6 +122,20 @@ button { cursor: pointer; }
 .method-name { display: block; font-size: 1.065em; font-weight: 700; line-height: 1.55; }
 .method-description { display: block; color: var(--muted); font-size: max(.75rem, .73em); line-height: 1.65; }
 .chevron { width: .48em; height: .88em; fill: none; stroke: var(--gold); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.cash-manual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 .95em;
+  margin-top: .4rem;
+  color: var(--muted);
+  font-size: max(.8rem, .77em);
+  line-height: 1.7;
+}
+.cash-manual a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--gold); text-underline-offset: .22em; }
+.cash-manual bdi { color: var(--cream); white-space: nowrap; }
+.cash-manual p { flex-basis: 100%; margin: .25em 0 0; }
 .receipt-note { margin: 1.42em 0 0; color: #a39789; font-size: max(.75rem, .7em); line-height: 1.8; }
 
 .dialog-open { overflow: hidden; }
@@ -164,25 +178,11 @@ button { cursor: pointer; }
 }
 .close-button svg { width: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .payment-dialog p { margin: .8rem 0 0; color: #c8baaa; }
-.dialog-action {
-  display: block;
-  width: 100%;
-  min-height: 2.75rem;
-  margin-top: .7rem;
-  padding: .48rem .75rem;
-  border: 1px solid #917044;
-  border-radius: .65rem;
-  color: var(--cream);
-  background: #36291b;
-  font: inherit;
-  text-align: center;
-  text-decoration: none;
-}
 
 @media (hover: hover) {
-  .method:hover, .dialog-action:hover, .close-button:hover { border-color: #9e7946; }
+  .method:hover, .close-button:hover { border-color: #9e7946; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .method, .dialog-action { transition: none; }
-  .method:active, .dialog-action:active { transform: none; }
+  .method { transition: none; }
+  .method:active { transform: none; }
 }

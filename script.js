@@ -58,25 +58,12 @@
   let opener = null;
 
   function showDetails(trigger) {
-    const isInsta = trigger === instaTrigger;
-    const recipient = isInsta ? instaRecipient : wallet;
-    let message = "الدفع بهذه الطريقة غير متاح حاليًا.";
-    if (recipient) {
-      message = isInsta ? (hasAddress ? "عنوان الدفع" : "رقم التحويل") : "رقم المحفظة";
-    }
+    const recipient = trigger === instaTrigger ? instaRecipient : "";
     byId("detail-title").textContent = trigger.querySelector(".method-name").textContent;
-    byId("detail-label").textContent = message;
+    byId("detail-label").textContent = recipient
+      ? (hasAddress ? "عنوان الدفع" : "رقم التحويل")
+      : "الدفع بهذه الطريقة غير متاح حاليًا.";
     byId("manual-recipient").textContent = recipient;
-    byId("vodafone-instructions").hidden = isInsta || !wallet;
-
-    const dialer = byId("open-dialer");
-    const offerDialer = !isInsta && Boolean(wallet) && /Android/i.test(navigator.userAgent);
-    dialer.hidden = !offerDialer;
-    if (offerDialer) {
-      dialer.href = "tel:*9*7%23";
-    } else {
-      dialer.removeAttribute("href");
-    }
 
     opener = trigger;
     layer.hidden = false;
@@ -110,7 +97,23 @@
     });
   }
   bindMethod(instaTrigger, instaLink);
-  bindMethod(vodafoneTrigger, cashLink);
+  if (cashLink || !wallet) bindMethod(vodafoneTrigger, cashLink);
+
+  if (wallet) {
+    const alternative = byId("cash-without-app");
+    const instructions = byId("cash-instructions");
+    const trigger = cashLink ? alternative : vodafoneTrigger;
+    byId("cash-wallet").textContent = wallet;
+    byId("cash-manual").hidden = false;
+    alternative.hidden = !cashLink;
+    trigger.href = /Android/i.test(navigator.userAgent) ? "tel:*9*7%23" : "#cash-instructions";
+    trigger.setAttribute("aria-controls", instructions.id);
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.addEventListener("click", () => {
+      instructions.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+    });
+  }
   closeButton.addEventListener("click", closeDetails);
   layer.addEventListener("click", (event) => {
     if (event.target === layer) closeDetails();
