@@ -133,9 +133,13 @@ button { cursor: pointer; }
   font-size: max(.8rem, .77em);
   line-height: 1.7;
 }
-.cash-manual a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--gold); text-underline-offset: .22em; }
+.cash-manual a, .cash-copy { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--gold); text-underline-offset: .22em; }
+.cash-copy { flex-wrap: wrap; justify-content: center; gap: 0 .35em; padding: .25em 0; border: 0; background: transparent; }
+.cash-copy bdi { text-decoration: underline; }
 .cash-manual bdi { color: var(--cream); white-space: nowrap; }
 .cash-manual p { flex-basis: 100%; margin: .25em 0 0; }
+.cash-manual p:empty { margin: 0; }
+.cash-copy-text { width: 100%; padding: .4em; border: 1px solid var(--line); border-radius: .5em; background: var(--page-base); color: var(--cream); font: 1rem/1.5 var(--font); text-align: center; resize: none; }
 .receipt-note { margin: 1.42em 0 0; color: #a39789; font-size: max(.75rem, .7em); line-height: 1.8; }
 
 .dialog-open { overflow: hidden; }

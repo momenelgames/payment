@@ -102,16 +102,47 @@
   if (wallet) {
     const alternative = byId("cash-without-app");
     const instructions = byId("cash-instructions");
+    const transferCode = byId("cash-transfer-code").textContent;
+    const copyButton = byId("cash-copy");
+    const copyStatus = byId("cash-copy-status");
+    const copyField = byId("cash-copy-text");
     const trigger = cashLink ? alternative : vodafoneTrigger;
     byId("cash-wallet").textContent = wallet;
     byId("cash-manual").hidden = false;
     alternative.hidden = !cashLink;
-    trigger.href = /Android/i.test(navigator.userAgent) ? "tel:*9*7%23" : "#cash-instructions";
+    trigger.href = /Android/i.test(navigator.userAgent) ? "tel:" + encodeURIComponent(transferCode) : "#cash-instructions";
     trigger.setAttribute("aria-controls", instructions.id);
     trigger.setAttribute("aria-expanded", "false");
     trigger.addEventListener("click", () => {
       instructions.hidden = false;
       trigger.setAttribute("aria-expanded", "true");
+    });
+
+    copyField.value = `${transferCode}\n${wallet}`;
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(copyField.value);
+      } catch {
+        copyField.hidden = false;
+        copyField.focus();
+        copyField.select();
+        copyField.setSelectionRange(0, copyField.value.length);
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch {
+          // Keep both lines selected for the system copy menu.
+        }
+        if (!copied) {
+          copyStatus.textContent = "اختار «نسخ» من قائمة الموبايل لنسخ السطرين.";
+          return;
+        }
+      }
+      if (!copyField.hidden) {
+        copyButton.focus({ preventScroll: true });
+        copyField.hidden = true;
+      }
+      copyStatus.textContent = "تم نسخ الكود ورقم المحفظة في سطرين.";
     });
   }
   closeButton.addEventListener("click", closeDetails);

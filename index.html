@@ -11,9 +11,9 @@
   <title>مكتبة د. مؤمن – Doctor Moamen Library</title>
   <link rel="icon" type="image/webp" href="./assets/library-logo.webp">
   <link rel="preload" href="./assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=5">
   <script src="./config.js" defer></script>
-  <script src="./script.js?v=5" defer></script>
+  <script src="./script.js?v=6" defer></script>
 </head>
 <body>
   <main class="page" id="page">
@@ -59,8 +59,10 @@
           </div>
           <div class="cash-manual" id="cash-manual" hidden>
             <a id="cash-without-app" href="#cash-instructions" hidden>الدفع من غير التطبيق</a>
-            <span>رقم المحفظة <bdi id="cash-wallet" dir="ltr"></bdi></span>
-            <p id="cash-instructions" tabindex="-1" hidden>من خط فودافون، اطلب <bdi dir="ltr">*9*7#</bdi>، واختار تحويل الأموال، ثم أدخل رقم المحفظة والمبلغ.</p>
+            <button class="cash-copy" id="cash-copy" type="button">نسخ الكود ورقم المحفظة <bdi id="cash-wallet" dir="ltr"></bdi></button>
+            <p id="cash-copy-status" role="status"></p>
+            <textarea class="cash-copy-text" id="cash-copy-text" rows="2" dir="ltr" readonly inputmode="none" aria-label="كود التحويل ورقم المحفظة للنسخ اليدوي" hidden></textarea>
+            <p id="cash-instructions" tabindex="-1" hidden>من خط فودافون، اطلب <bdi dir="ltr" id="cash-transfer-code">*9*7#</bdi>، واختار تحويل الأموال، ثم أدخل رقم المحفظة والمبلغ.</p>
           </div>
         </section>
 
