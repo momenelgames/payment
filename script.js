@@ -108,7 +108,6 @@
 
     codeText.textContent = transferCode;
     dialLink.href = `tel:${transferCode}`;
-    dialLink.setAttribute("aria-label", `فتح لوحة الاتصال بالكود ${transferCode}`);
     byId("cash-manual").hidden = false;
 
     async function copyTransferCode() {

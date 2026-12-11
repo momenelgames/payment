@@ -149,10 +149,16 @@ button { cursor: pointer; }
   justify-content: center;
   gap: .4em;
   min-width: 0;
+  padding-block: .15rem;
   color: var(--cream);
   text-decoration: none;
   font: 600 clamp(1rem, 4.2vw, 1.35rem)/1.5 var(--font);
   font-variant-numeric: tabular-nums;
+}
+.cash-dial-label {
+  display: block;
+  color: var(--gold);
+  font-size: max(.8rem, .72em);
 }
 .cash-dial bdi { overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
 .cash-copy button { display: grid; place-items: center; width: 2.75rem; padding: 0; border: 0; background: transparent; cursor: copy; }
