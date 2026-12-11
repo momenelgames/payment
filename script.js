@@ -100,97 +100,46 @@
   if (cashLink || !wallet) bindMethod(vodafoneTrigger, cashLink);
 
   if (wallet) {
-    const alternative = byId("cash-without-app");
-    const instructions = byId("cash-instructions");
-    const transferCode = byId("cash-transfer-code").textContent;
-    const copyButton = byId("cash-copy");
+    const codeField = byId("cash-transfer-code");
     const copyStatus = byId("cash-copy-status");
-    const copyField = byId("cash-copy-text");
-    const dialAgain = byId("cash-open-dialer");
-    const canDialCode = /Android/i.test(navigator.userAgent);
-    const dialUrl = "tel:" + encodeURIComponent(transferCode);
-    const bothLines = `${transferCode}\n${wallet}`;
-    const actionLabel = canDialCode ? "نسخ رقم المحفظة وفتح الاتصال" : "نسخ رقم المحفظة للدفع من غير التطبيق";
-    const trigger = cashLink ? alternative : vodafoneTrigger;
-    const actionText = cashLink ? alternative : vodafoneTrigger.querySelector(".method-description");
     let copyPending = false;
 
-    byId("cash-wallet").textContent = wallet;
+    codeField.value = `*9*7*${wallet}*`;
     byId("cash-manual").hidden = false;
-    alternative.hidden = !cashLink;
-    actionText.textContent = actionLabel;
-    trigger.href = canDialCode ? dialUrl : "#cash-instructions";
-    if (canDialCode) dialAgain.href = dialUrl;
-    trigger.setAttribute("aria-controls", instructions.id);
-    trigger.setAttribute("aria-expanded", "false");
 
-    function copySelection(value) {
-      copyField.value = value;
-      copyField.rows = value === wallet ? 1 : 2;
-      copyField.hidden = false;
-      copyField.focus({ preventScroll: true });
-      copyField.select();
-      copyField.setSelectionRange(0, value.length);
+    async function copyTransferCode() {
+      if (copyPending) return;
+      copyPending = true;
+      let copied = false;
       try {
-        return document.execCommand("copy");
+        await navigator.clipboard.writeText(codeField.value);
+        copied = true;
       } catch {
-        return false;
+        codeField.focus({ preventScroll: true });
+        codeField.select();
+        codeField.setSelectionRange(0, codeField.value.length);
+        try {
+          copied = document.execCommand("copy");
+        } catch {
+          // Leave the code selected for the device's copy menu.
+        }
+      } finally {
+        copyPending = false;
       }
+      copyStatus.textContent = copied
+        ? "تم النسخ. بعد اللصق، اكتب المبلغ ثم علامة الشباك."
+        : "الكود محدد. اختار «نسخ» من قائمة الموبايل.";
     }
 
-    async function handleCopy(event) {
-      if (copyPending) {
+    byId("cash-copy").addEventListener("click", copyTransferCode);
+    if (!cashLink) {
+      vodafoneTrigger.href = "#cash-transfer-code";
+      vodafoneTrigger.querySelector(".method-description").textContent = "اضغط لنسخ كود التحويل";
+      vodafoneTrigger.addEventListener("click", (event) => {
         event.preventDefault();
-        return;
-      }
-      const control = event.currentTarget;
-      const walletOnly = control === trigger;
-      const shouldDial = walletOnly && canDialCode;
-      const value = walletOnly ? wallet : bothLines;
-      copyStatus.textContent = "";
-      dialAgain.hidden = true;
-      if (walletOnly) {
-        instructions.hidden = false;
-        trigger.setAttribute("aria-expanded", "true");
-      }
-
-      // Keep the native tel: tap when copying succeeds before the dialer takes focus.
-      const nativeDial = shouldDial && copySelection(value);
-      if (!nativeDial) {
-        event.preventDefault();
-        copyPending = true;
-        try {
-          await navigator.clipboard.writeText(value);
-        } catch {
-          if (!copySelection(value)) {
-            copyStatus.textContent = walletOnly
-              ? "رقم المحفظة محدد. اختار «نسخ» من قائمة الموبايل."
-              : "اختار «نسخ» من قائمة الموبايل لنسخ السطرين.";
-            dialAgain.hidden = !shouldDial;
-            return;
-          }
-        } finally {
-          copyPending = false;
-        }
-      }
-      if (!copyField.hidden) {
-        control.focus({ preventScroll: true });
-        copyField.hidden = true;
-      }
-      copyStatus.textContent = walletOnly ? "تم نسخ رقم المحفظة." : "تم نسخ الكود ورقم المحفظة في سطرين.";
-      if (shouldDial && !nativeDial) {
-        // The clipboard permission prompt can consume the tap. Keep a native link for retry.
-        dialAgain.hidden = false;
-        try {
-          window.location.assign(dialUrl);
-        } catch {
-          copyStatus.textContent = "تم نسخ رقم المحفظة. اضغط «فتح الاتصال بالكود».";
-        }
-      }
+        copyTransferCode();
+      });
     }
-
-    copyButton.addEventListener("click", handleCopy);
-    trigger.addEventListener("click", handleCopy);
   }
   closeButton.addEventListener("click", closeDetails);
   layer.addEventListener("click", (event) => {

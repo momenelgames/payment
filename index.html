@@ -11,9 +11,9 @@
   <title>مكتبة د. مؤمن – Doctor Moamen Library</title>
   <link rel="icon" type="image/webp" href="./assets/library-logo.webp">
   <link rel="preload" href="./assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=7">
   <script src="./config.js" defer></script>
-  <script src="./script.js?v=7" defer></script>
+  <script src="./script.js?v=8" defer></script>
 </head>
 <body>
   <main class="page" id="page">
@@ -58,21 +58,15 @@
             </a>
           </div>
           <div class="cash-manual" id="cash-manual" hidden>
-            <button class="cash-copy" id="cash-copy" type="button">
-              <span class="cash-copy-heading">
-                نسخ الكود ورقم المحفظة
+            <div class="cash-copy" id="cash-copy">
+              <input id="cash-transfer-code" type="text" dir="ltr" readonly inputmode="none" autocomplete="off" spellcheck="false" aria-label="كود تحويل فودافون كاش">
+              <button type="button" aria-label="نسخ كود التحويل" title="نسخ كود التحويل">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15.5 8V5.5A2.5 2.5 0 0 0 13 3H6.5A2.5 2.5 0 0 0 4 5.5V14a2.5 2.5 0 0 0 2.5 2.5H8"/>
                 </svg>
-              </span>
-              <span class="cash-copy-row">كود التحويل <bdi id="cash-transfer-code" dir="ltr">*9*7#</bdi></span>
-              <span class="cash-copy-row">رقم المحفظة <bdi id="cash-wallet" dir="ltr"></bdi></span>
-            </button>
-            <a id="cash-without-app" href="#cash-instructions" hidden>الدفع من غير التطبيق</a>
+              </button>
+            </div>
             <p id="cash-copy-status" role="status"></p>
-            <textarea class="cash-copy-text" id="cash-copy-text" rows="2" dir="ltr" readonly inputmode="none" aria-label="بيانات التحويل للنسخ اليدوي" hidden></textarea>
-            <p id="cash-instructions" tabindex="-1" hidden>من خط فودافون، افتح لوحة الاتصال واطلب كود التحويل الموضّح فوق. اختار تحويل الأموال، والصق رقم المحفظة لما فودافون تطلبه، ثم أدخل المبلغ.</p>
-            <a id="cash-open-dialer" hidden>فتح الاتصال بالكود</a>
           </div>
         </section>
 
