@@ -55,48 +55,18 @@
   const closeButton = byId("close-details");
   const instaTrigger = byId("instapay-trigger");
   const vodafoneTrigger = byId("vodafone-trigger");
-  const input = byId("recipient-value");
-  const label = byId("recipient-label");
-  const copyButton = byId("copy-value");
-  const status = byId("copy-status");
-  const reopen = byId("open-payment-link");
   let opener = null;
 
-  function showDetails(trigger, link) {
+  function showDetails(trigger) {
     const isInsta = trigger === instaTrigger;
-    const name = trigger.querySelector(".method-name").textContent;
     const recipient = isInsta ? instaRecipient : wallet;
-    const value = recipient || link;
-    let fieldName = "رابط الدفع";
+    let message = "الدفع بهذه الطريقة غير متاح حاليًا.";
     if (recipient) {
-      fieldName = isInsta ? (hasAddress ? "عنوان الدفع" : "رقم التحويل") : "رقم المحفظة";
+      message = isInsta ? (hasAddress ? "عنوان الدفع" : "رقم التحويل") : "رقم المحفظة";
     }
-    let message;
-    if (link && !recipient) {
-      const appName = isInsta ? "انستا باي" : "أنا فودافون";
-      message = "لو الرابط ما فتحش، انسخه وافتحه على موبايل عليه تطبيق «" + appName + "».";
-    } else if (recipient) {
-      message = isInsta
-        ? "انسخ بيانات المكتبة وأدخلها في تطبيق انستا باي لإكمال التحويل."
-        : "انسخ رقم محفظة المكتبة لاستخدامه في فودافون كاش.";
-    } else {
-      message = "الدفع بهذه الطريقة غير متاح حاليًا.";
-    }
-
-    byId("detail-title").textContent = name;
-    byId("detail-message").textContent = message;
-    byId("recipient").hidden = !value;
-    label.textContent = fieldName;
-    input.value = value;
-    copyButton.textContent = "نسخ " + fieldName;
-    status.textContent = "";
-    reopen.hidden = !link;
-    if (link) {
-      reopen.href = link;
-      reopen.textContent = "فتح رابط " + name;
-    } else {
-      reopen.removeAttribute("href");
-    }
+    byId("detail-title").textContent = trigger.querySelector(".method-name").textContent;
+    byId("detail-label").textContent = message;
+    byId("manual-recipient").textContent = recipient;
     byId("vodafone-instructions").hidden = isInsta || !wallet;
 
     const dialer = byId("open-dialer");
@@ -130,10 +100,13 @@
       trigger.href = link;
       trigger.target = "_blank";
       trigger.rel = "noopener noreferrer";
+      return;
     }
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.setAttribute("aria-controls", "payment-details");
     trigger.addEventListener("click", (event) => {
-      if (!link) event.preventDefault();
-      showDetails(trigger, link);
+      event.preventDefault();
+      showDetails(trigger);
     });
   }
   bindMethod(instaTrigger, instaLink);
@@ -149,7 +122,7 @@
       return;
     }
     if (event.key !== "Tab") return;
-    const controls = Array.from(layer.querySelectorAll("a[href], button, input"))
+    const controls = Array.from(layer.querySelectorAll("a[href], button"))
       .filter((control) => control.getClientRects().length);
     const first = controls[0];
     const last = controls[controls.length - 1];
@@ -160,34 +133,5 @@
       event.preventDefault();
       first.focus();
     }
-  });
-
-  copyButton.addEventListener("click", async () => {
-    const value = input.value;
-    if (!value || !opener) return;
-    const trigger = opener;
-    let copied = false;
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(value);
-        copied = true;
-      }
-    } catch {
-      // Browsers can require manual selection even on an HTTPS page.
-    }
-    if (opener !== trigger || input.value !== value) return;
-    if (!copied) {
-      input.focus();
-      input.select();
-      input.setSelectionRange(0, value.length);
-      try {
-        copied = document.execCommand("copy");
-      } catch {
-        // Keep the value selected for the system copy menu.
-      }
-    }
-    status.textContent = copied
-      ? "تم نسخ " + label.textContent + "."
-      : "القيمة محددة. استخدم أمر «نسخ» من قائمة جهازك.";
   });
 })();

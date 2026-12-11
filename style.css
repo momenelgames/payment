@@ -31,7 +31,7 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-button, input { font: inherit; }
+button { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
@@ -164,19 +164,6 @@ button { cursor: pointer; }
 }
 .close-button svg { width: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .payment-dialog p { margin: .8rem 0 0; color: #c8baaa; }
-.recipient { margin-top: .9rem; }
-.recipient label { display: block; color: var(--gold); font-size: .875rem; }
-.recipient input {
-  width: 100%;
-  margin-top: .3rem;
-  padding: .5rem .65rem;
-  border: 1px solid var(--line);
-  border-radius: .55rem;
-  background: #100d0a;
-  color: var(--cream);
-  font: 1rem/1.6 Tahoma, Arial, sans-serif;
-  text-align: center;
-}
 .dialog-action {
   display: block;
   width: 100%;
@@ -191,8 +178,6 @@ button { cursor: pointer; }
   text-align: center;
   text-decoration: none;
 }
-.payment-dialog .copy-status { color: var(--gold); font-size: .875rem; }
-.copy-status:empty { display: none; }
 
 @media (hover: hover) {
   .method:hover, .dialog-action:hover, .close-button:hover { border-color: #9e7946; }

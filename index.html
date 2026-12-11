@@ -11,9 +11,9 @@
   <title>مكتبة د. مؤمن – Doctor Moamen Library</title>
   <link rel="icon" type="image/webp" href="./assets/library-logo.webp">
   <link rel="preload" href="./assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css?v=3">
   <script src="./config.js" defer></script>
-  <script src="./script.js?v=3" defer></script>
+  <script src="./script.js?v=4" defer></script>
 </head>
 <body>
   <main class="page" id="page">
@@ -30,7 +30,7 @@
         <section aria-labelledby="choose-method">
           <h2 class="section-title" id="choose-method">اختار طريقة الدفع</h2>
           <div class="methods">
-            <a id="instapay-trigger" class="method" href="#payment-details" aria-haspopup="dialog" aria-controls="payment-details">
+            <a id="instapay-trigger" class="method" href="#payment-details">
               <span class="method-icon instapay-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/>
@@ -43,7 +43,7 @@
               </span>
               <svg class="chevron" aria-hidden="true" viewBox="0 0 12 22"><path d="m9 3-7 8 7 8"/></svg>
             </a>
-            <a id="vodafone-trigger" class="method" href="#payment-details" aria-haspopup="dialog" aria-controls="payment-details">
+            <a id="vodafone-trigger" class="method" href="#payment-details">
               <span class="method-icon vodafone-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/>
@@ -73,16 +73,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
       </header>
-      <p id="detail-message"></p>
-      <div class="recipient" id="recipient" hidden>
-        <label for="recipient-value" id="recipient-label"></label>
-        <input id="recipient-value" type="text" dir="ltr" readonly inputmode="none" autocomplete="off" spellcheck="false">
-        <button type="button" id="copy-value" class="dialog-action"></button>
-        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-      </div>
-      <a id="open-payment-link" class="dialog-action" target="_blank" rel="noopener noreferrer" hidden></a>
+      <p id="detail-message"><span id="detail-label"></span> <bdi id="manual-recipient" dir="ltr"></bdi></p>
       <div id="vodafone-instructions" hidden>
-        <p>من خط فودافون، اطلب <bdi dir="ltr">*9*7#</bdi> واختر تحويل الأموال، أو افتح «أنا فودافون» وأدخل رقم المحفظة المنسوخ.</p>
+        <p>من خط فودافون، اطلب <bdi dir="ltr">*9*7#</bdi> واختر تحويل الأموال، أو افتح «أنا فودافون» وأدخل رقم المحفظة.</p>
         <a class="dialog-action" id="open-dialer" hidden>فتح كود التحويل في الهاتف</a>
       </div>
     </section>
