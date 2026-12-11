@@ -1,18 +1,27 @@
-(() => {
+(async () => {
   "use strict";
 
   const byId = (id) => document.getElementById(id);
   const text = (value) => typeof value === "string" ? value.trim() : "";
+  const localPreview = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)
+    && new URLSearchParams(location.search).get("preview") === "payments";
+  if (localPreview) {
+    try {
+      await import("./local/config.js");
+    } catch {
+      // Fresh checkouts can still use the public configuration template.
+    }
+  }
   const config = window.PAYMENT_CONFIG || {};
   const live = location.protocol === "https:"
     && !/(^|\.)github\.io$/i.test(location.hostname)
     && text(config.liveOrigin).replace(/\/$/, "") === location.origin;
 
-  function paymentLink(value) {
+  function paymentLink(value, origin, allowedPath) {
     try {
       const url = new URL(value);
-      if (url.protocol === "https:" && url.origin === "https://ipn.eg"
-          && !url.username && !url.password && url.pathname !== "/") {
+      if (url.protocol === "https:" && url.origin === origin
+          && !url.username && !url.password && allowedPath.test(url.pathname)) {
         return url.href;
       }
     } catch {
@@ -30,12 +39,17 @@
     return /^01[0125]\d{8}$/.test(number) ? number : "";
   }
 
-  const insta = live ? config.instapay || {} : {};
-  const link = paymentLink(insta.paymentLink);
+  const settings = live || localPreview ? config : {};
+  const insta = settings.instapay || {};
+  const cash = settings.vodafoneCash || {};
+  const instaLink = paymentLink(insta.paymentLink, "https://ipn.eg", /^\/.+/);
+  // Ana Vodafone may share an HTTP URL. Keep the original path and QR parameters.
+  const cashShareUrl = text(cash.paymentLink).replace(/^http:\/\/vf\.eg\//i, "https://vf.eg/");
+  const cashLink = paymentLink(cashShareUrl, "https://vf.eg", /^\/vfcash\/?$/i);
   const address = text(insta.address);
   const hasAddress = /^[a-z\d._-]+@instapay$/i.test(address);
   const instaRecipient = hasAddress ? address : mobileNumber(insta.transferNumber);
-  const wallet = live ? mobileNumber(config.vodafoneCash?.number) : "";
+  const wallet = mobileNumber(cash.number);
   const page = byId("page");
   const layer = byId("payment-layer");
   const closeButton = byId("close-details");
@@ -45,25 +59,23 @@
   const label = byId("recipient-label");
   const copyButton = byId("copy-value");
   const status = byId("copy-status");
+  const reopen = byId("open-payment-link");
   let opener = null;
 
-  if (link) {
-    instaTrigger.href = link;
-    instaTrigger.target = "_blank";
-    instaTrigger.rel = "noopener noreferrer";
-    byId("open-instapay").href = link;
-  }
-
-  function showDetails(trigger) {
+  function showDetails(trigger, link) {
     const isInsta = trigger === instaTrigger;
-    const value = isInsta ? instaRecipient : wallet;
-    const fieldName = isInsta ? (hasAddress ? "عنوان الدفع" : "رقم التحويل") : "رقم المحفظة";
+    const name = trigger.querySelector(".method-name").textContent;
+    const recipient = isInsta ? instaRecipient : wallet;
+    const value = recipient || link;
+    let fieldName = "رابط الدفع";
+    if (recipient) {
+      fieldName = isInsta ? (hasAddress ? "عنوان الدفع" : "رقم التحويل") : "رقم المحفظة";
+    }
     let message;
-    if (isInsta && link) {
-      message = value
-        ? "لو رابط انستا باي ما فتحش، انسخ بيانات المكتبة واستخدمها داخل التطبيق."
-        : "أكمل التحويل داخل انستا باي. يمكنك فتح الرابط مرة أخرى من هنا.";
-    } else if (value) {
+    if (link && !recipient) {
+      const appName = isInsta ? "انستا باي" : "أنا فودافون";
+      message = "لو الرابط ما فتحش، انسخه وافتحه على موبايل عليه تطبيق «" + appName + "».";
+    } else if (recipient) {
       message = isInsta
         ? "انسخ بيانات المكتبة وأدخلها في تطبيق انستا باي لإكمال التحويل."
         : "انسخ رقم محفظة المكتبة لاستخدامه في فودافون كاش.";
@@ -71,14 +83,20 @@
       message = "الدفع بهذه الطريقة غير متاح حاليًا.";
     }
 
-    byId("detail-title").textContent = trigger.querySelector(".method-name").textContent;
+    byId("detail-title").textContent = name;
     byId("detail-message").textContent = message;
     byId("recipient").hidden = !value;
     label.textContent = fieldName;
     input.value = value;
     copyButton.textContent = "نسخ " + fieldName;
     status.textContent = "";
-    byId("open-instapay").hidden = !isInsta || !link;
+    reopen.hidden = !link;
+    if (link) {
+      reopen.href = link;
+      reopen.textContent = "فتح رابط " + name;
+    } else {
+      reopen.removeAttribute("href");
+    }
     byId("vodafone-instructions").hidden = isInsta || !wallet;
 
     const dialer = byId("open-dialer");
@@ -107,12 +125,19 @@
     opener = null;
   }
 
-  instaTrigger.addEventListener("click", (event) => {
-    if (!link) event.preventDefault();
-    showDetails(instaTrigger);
-    // On the live site the anchor's native navigation opens the app-issued link.
-  });
-  vodafoneTrigger.addEventListener("click", () => showDetails(vodafoneTrigger));
+  function bindMethod(trigger, link) {
+    if (link) {
+      trigger.href = link;
+      trigger.target = "_blank";
+      trigger.rel = "noopener noreferrer";
+    }
+    trigger.addEventListener("click", (event) => {
+      if (!link) event.preventDefault();
+      showDetails(trigger, link);
+    });
+  }
+  bindMethod(instaTrigger, instaLink);
+  bindMethod(vodafoneTrigger, cashLink);
   closeButton.addEventListener("click", closeDetails);
   layer.addEventListener("click", (event) => {
     if (event.target === layer) closeDetails();
