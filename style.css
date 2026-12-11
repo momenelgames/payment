@@ -139,21 +139,24 @@ button { cursor: pointer; }
   border: 1px solid #87683e;
   border-radius: .85rem;
   background: linear-gradient(155deg, #282015, #18120d);
-  cursor: copy;
   touch-action: manipulation;
   transition: transform 130ms ease, border-color 130ms ease;
 }
-.cash-copy input, .cash-copy button { min-height: 2.75rem; padding: 0; border: 0; background: transparent; cursor: copy; }
-.cash-copy input {
-  width: 100%;
+.cash-dial, .cash-copy button { min-height: 2.75rem; }
+.cash-dial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
   min-width: 0;
-  text-align: center;
+  color: var(--cream);
+  text-decoration: none;
   font: 600 clamp(1rem, 4.2vw, 1.35rem)/1.5 var(--font);
   font-variant-numeric: tabular-nums;
-  color: var(--cream);
 }
-.cash-copy button { display: grid; place-items: center; width: 2.75rem; color: var(--gold); }
-.cash-copy svg { width: 1.15rem; height: 1.15rem; }
+.cash-dial bdi { overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.cash-copy button { display: grid; place-items: center; width: 2.75rem; padding: 0; border: 0; background: transparent; cursor: copy; }
+.cash-copy svg { flex: none; width: 1.15rem; height: 1.15rem; color: var(--gold); }
 .cash-manual p { margin: .25em 0 0; }
 .cash-manual p:empty { margin: 0; }
 .receipt-note { margin: 1.42em 0 0; color: #a39789; font-size: max(.75rem, .7em); line-height: 1.8; }

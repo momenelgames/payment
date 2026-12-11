@@ -100,11 +100,15 @@
   if (cashLink || !wallet) bindMethod(vodafoneTrigger, cashLink);
 
   if (wallet) {
-    const codeField = byId("cash-transfer-code");
+    const transferCode = `*9*7*${wallet}*`;
+    const codeText = byId("cash-transfer-code");
+    const dialLink = byId("cash-dial");
     const copyStatus = byId("cash-copy-status");
     let copyPending = false;
 
-    codeField.value = `*9*7*${wallet}*`;
+    codeText.textContent = transferCode;
+    dialLink.href = `tel:${transferCode}`;
+    dialLink.setAttribute("aria-label", `فتح لوحة الاتصال بالكود ${transferCode}`);
     byId("cash-manual").hidden = false;
 
     async function copyTransferCode() {
@@ -112,33 +116,34 @@
       copyPending = true;
       let copied = false;
       try {
-        await navigator.clipboard.writeText(codeField.value);
+        await navigator.clipboard.writeText(transferCode);
         copied = true;
       } catch {
-        codeField.focus({ preventScroll: true });
-        codeField.select();
-        codeField.setSelectionRange(0, codeField.value.length);
         try {
-          copied = document.execCommand("copy");
+          const range = document.createRange();
+          range.selectNodeContents(codeText);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          copied = selection?.toString() === transferCode && document.execCommand("copy");
         } catch {
-          // Leave the code selected for the device's copy menu.
+          // The phone app may already have taken focus.
         }
       } finally {
         copyPending = false;
       }
       copyStatus.textContent = copied
-        ? "تم النسخ. بعد اللصق، اكتب المبلغ ثم علامة الشباك."
-        : "الكود محدد. اختار «نسخ» من قائمة الموبايل.";
+        ? "تم النسخ. لو الكود مش ظاهر في لوحة الاتصال، الصقه. اكتب المبلغ ثم علامة الشباك."
+        : "حدّد الكود واختار «نسخ» من قائمة الموبايل.";
     }
 
+    // Let the native link open the dialer in the same tap, independently of copying.
+    dialLink.addEventListener("click", copyTransferCode);
     byId("cash-copy").addEventListener("click", copyTransferCode);
     if (!cashLink) {
-      vodafoneTrigger.href = "#cash-transfer-code";
-      vodafoneTrigger.querySelector(".method-description").textContent = "اضغط لنسخ كود التحويل";
-      vodafoneTrigger.addEventListener("click", (event) => {
-        event.preventDefault();
-        copyTransferCode();
-      });
+      vodafoneTrigger.href = dialLink.href;
+      vodafoneTrigger.querySelector(".method-description").textContent = "افتح كود التحويل في لوحة الاتصال";
+      vodafoneTrigger.addEventListener("click", copyTransferCode);
     }
   }
   closeButton.addEventListener("click", closeDetails);
